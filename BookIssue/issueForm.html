@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Issue Form</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f4f7f6; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        .form-container { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            width: 350px; 
+        }
+        h2 { 
+            text-align: center; 
+            color: #333; 
+            margin-bottom: 20px;
+        }
+        .form-group { 
+            margin-bottom: 20px; 
+        }
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            color: #555; 
+            font-weight: 500;
+        }
+        input[type="text"], input[type="date"] { 
+            width: 100%; 
+            padding: 10px; 
+            border: 1px solid #ccc; 
+            border-radius: 5px; 
+            box-sizing: border-box; 
+            font-size: 14px;
+        }
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        .error { 
+            color: red; 
+            font-size: 12px; 
+            margin-top: 5px; 
+            display: none; 
+        }
+        button { 
+            width: 100%; 
+            padding: 12px; 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            font-size: 16px;
+            cursor: pointer; 
+            transition: background 0.3s;
+        }
+        button:hover { 
+            background: #0056b3; 
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Issue Book</h2>
+        <form id="issueForm" action="issue.jsp" method="POST" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label for="studentId">Student ID</label>
+                <input type="text" id="studentId" name="studentId" placeholder="Enter Student ID">
+                <div id="studentIdError" class="error">Please enter a valid Student ID.</div>
+            </div>
+            <div class="form-group">
+                <label for="bookName">Book Name</label>
+                <input type="text" id="bookName" name="bookName" placeholder="Enter Book Name">
+                <div id="bookNameError" class="error">Please enter a Book Name.</div>
+            </div>
+            <div class="form-group">
+                <label for="issueDate">Issue Date</label>
+                <input type="date" id="issueDate" name="issueDate">
+                <div id="issueDateError" class="error">Please select an Issue Date.</div>
+            </div>
+            <button type="submit">Issue Book</button>
+        </form>
+    </div>
+
+    <script>
+        function validateForm() {
+            let isValid = true;
+            
+            // Fetch values and remove trailing/leading spaces
+            const studentId = document.getElementById('studentId').value.trim();
+            const bookName = document.getElementById('bookName').value.trim();
+            const issueDate = document.getElementById('issueDate').value;
+            
+            // Validate Student ID
+            if (studentId === "") {
+                document.getElementById('studentIdError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('studentIdError').style.display = 'none';
+            }
+            
+            // Validate Book Name
+            if (bookName === "") {
+                document.getElementById('bookNameError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('bookNameError').style.display = 'none';
+            }
+            
+            // Validate Issue Date
+            if (issueDate === "") {
+                document.getElementById('issueDateError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('issueDateError').style.display = 'none';
+            }
+            
+            return isValid;
+        }
+    </script>
+</body>
+</html>
